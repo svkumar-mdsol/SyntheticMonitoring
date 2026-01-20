@@ -1,21 +1,18 @@
-# PROJECT_NAME_HERE
-<!--
+# Synthetic Monitoring Repo
 
-Use this section to explain:
 
-* The purpose of this project
-* The business value
-* Any main workflows
 
-Remove these comments as you fill out each section.
--->
+
+* This repository is used to manage the code and trigger GitHub Actions for Synthetic Monitoring code.
+* It enables synthetic monitoring of iMedidata products.
+
+
+
 
 ## Usage
-<!-- Description of main usage workflows and/or link to examples -->
+* Developers commit code to feature branch and create a PR which triggers deployment of Synthetic Checks
 
-## Contributing
-See [CONTRIBUTING](CONTRIBUTING.md).
 
 ## Contact
-Visit [DevOps Central](https://devops.imedidata.net/catalog/default/component/<PROJECT_NAME>).
-<!-- Replace <PROJECT_NAME> with the 'name' in the factbook under 'metadata' and wait 24 hours for this project to be available in  DevopsCentral -->
+Visit https://mdsol.slack.com/messages/monitoringteam
+
