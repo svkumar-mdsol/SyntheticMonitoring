@@ -1,0 +1,17 @@
+# Example configuration - Copy to terraform.tfvars and customize
+
+# Required - Grafana Cloud Configuration (separate keys)
+# For GitHub Actions, these are stored as environment secrets in 'sandbox':
+# - GRAFANA_SERVICE_ACCOUNT_TOKEN (maps to grafana_api_key)
+# - GRAFANA_SYNTHETICS_ACCESS_TOKEN (maps to grafana_sm_api_key)
+
+grafana_api_key    = "<GRAFANA_SERVICE_ACCOUNT_TOKEN>"     # Main Grafana auth token
+grafana_sm_api_key = "<GRAFANA_SYNTHETICS_ACCESS_TOKEN>"   # Separate SM API token
+
+# Optional - Customize Settings (defaults from your import)
+# grafana_url         = "https://medidatasandbox.grafana.net/"
+# grafana_sm_api_url  = "https://synthetic-monitoring-api-us-east-0.grafana.net"
+# frequency_ms        = 300000  # 5 minutes (yours was 3600000 = 1 hour)
+# timeout_ms          = 180000  # 3 minutes 
+# probe_region_id     = 19      # Ohio, US (AWS) - matches your import
+# environment         = "production"
