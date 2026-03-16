@@ -1,0 +1,22 @@
+# Terraform State Management
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+
+# Terraform Override Files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform CLI Configuration
+.terraformrc
+terraform.rc
+
+# System Files
+.DS_Store
+*.swp
+*.swo

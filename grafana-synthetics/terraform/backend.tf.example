@@ -1,0 +1,71 @@
+# Example backend configurations - rename to backend.tf and uncomment one
+
+# =============================================================================
+# OPTION 1: S3 Backend (Most Popular)
+# =============================================================================
+# terraform {
+#   backend "s3" {
+#     bucket         = "your-company-terraform-state"
+#     key            = "grafana-synthetics/terraform.tfstate"
+#     region         = "us-east-1"
+#     encrypt        = true
+#     dynamodb_table = "terraform-state-locks"
+#     
+#     # Optional: for assume role
+#     # role_arn = "arn:aws:iam::ACCOUNT:role/TerraformRole"
+#   }
+# }
+
+# Setup Commands:
+# aws s3 mb s3://your-company-terraform-state --region us-east-1
+# aws dynamodb create-table \
+#   --table-name terraform-state-locks \
+#   --attribute-definitions AttributeName=LockID,AttributeType=S \
+#   --key-schema AttributeName=LockID,KeyType=HASH \
+#   --provisioned-throughput ReadCapacityUnits=5,WriteCapacityUnits=5
+
+# =============================================================================
+# OPTION 2: Terraform Cloud (Easiest)
+# =============================================================================
+# terraform {
+#   cloud {
+#     organization = "your-organization"
+#     workspaces {
+#       name = "grafana-synthetics"
+#     }
+#   }
+# }
+
+# Setup: 
+# 1. Create account at https://app.terraform.io/
+# 2. Create organization and workspace
+# 3. Set environment variables in workspace
+
+# =============================================================================
+# OPTION 3: Azure Blob Storage
+# =============================================================================
+# terraform {
+#   backend "azurerm" {
+#     resource_group_name  = "terraform-state-rg"
+#     storage_account_name = "terraformstatestorage"
+#     container_name       = "tfstate"
+#     key                  = "grafana-synthetics.terraform.tfstate"
+#   }
+# }
+
+# =============================================================================
+# OPTION 4: Google Cloud Storage
+# =============================================================================
+# terraform {
+#   backend "gcs" {
+#     bucket = "your-terraform-state-bucket"
+#     prefix = "grafana-synthetics"
+#   }
+# }
+
+# =============================================================================
+# OPTION 5: Local with Git (Development Only)
+# =============================================================================
+# Keep default local state but add to .gitignore:
+# echo "*.tfstate*" >> .gitignore
+# echo ".terraform/" >> .gitignore
