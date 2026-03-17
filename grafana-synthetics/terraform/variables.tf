@@ -28,7 +28,7 @@ variable "grafana_sm_api_url" {
 variable "frequency_ms" {
   description = "Frequency of synthetic checks in milliseconds"
   type        = number
-  default     = 1800000  # 30 minutes (1800 seconds * 1000ms)
+  default     = 1800000 # 30 minutes (1800 seconds * 1000ms)
   validation {
     condition     = var.frequency_ms >= 60000 && var.frequency_ms <= 3600000
     error_message = "Frequency must be between 1 minute (60000ms) and 1 hour (3600000ms)."
@@ -38,7 +38,7 @@ variable "frequency_ms" {
 variable "timeout_ms" {
   description = "Timeout for synthetic checks in milliseconds"
   type        = number
-  default     = 180000  # 3 minutes
+  default     = 180000 # 3 minutes
   validation {
     condition     = var.timeout_ms >= 1000 && var.timeout_ms <= 600000
     error_message = "Timeout must be between 1 second (1000ms) and 10 minutes (600000ms)."
@@ -48,7 +48,7 @@ variable "timeout_ms" {
 variable "probe_region_id" {
   description = "Probe region ID for synthetic monitoring"
   type        = number
-  default     = 19  # Ohio, US (AWS) - based on your import
+  default     = 19 # Ohio, US (AWS) - based on your import
 }
 
 # Environment and Deployment Configuration

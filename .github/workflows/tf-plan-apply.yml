@@ -1,4 +1,4 @@
-name: Terraform - Grafana Synthetics  
+name: Terraform - Grafana Synthetics
 on:
   pull_request:
     paths:
@@ -9,6 +9,15 @@ on:
     paths:
       - grafana-synthetics/**
   workflow_dispatch:
+    inputs:
+      environment:
+        description: "Select the environment to deploy to"
+        required: true
+        default: "sandbox"
+        type: choice
+        options:
+          - sandbox
+          - production
 
 permissions:
   contents: read
@@ -17,68 +26,72 @@ permissions:
 jobs:
   terraform-sandbox:
     name: Terraform - sandbox
-    runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
-    
+    runs-on: self-hosted
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v3
-      with:
-        terraform_version: 1.7.0
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: "arn:aws:iam::471112921038:role/github-actions-prod-repo-access"
+          aws-region: us-east-1
 
-    - name: Terraform Init
-      working-directory: grafana-synthetics/terraform
-      run: terraform init
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.7.0
 
-    - name: Terraform Plan
-      working-directory: grafana-synthetics/terraform
-      run: terraform plan
-      env:
-        TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_SBX }}
-        TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_SBX }}
+      - name: Terraform Init
+        working-directory: grafana-synthetics/terraform
+        run: terraform init
 
-    - name: Terraform Apply with Import Handling
-      working-directory: grafana-synthetics/terraform
-      run: |
-        # Try to apply, if it fails with 409, attempt to import existing resources
-        terraform apply -auto-approve || ./import-existing-resources.sh
-      env:
-        TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_SBX }}
-        TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_SBX }}
+      - name: Terraform Plan
+        working-directory: grafana-synthetics/terraform
+        run: terraform plan
+        env:
+          TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_SBX }}
+          TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_SBX }}
+
+      - name: Terraform Apply with Import Handling
+        working-directory: grafana-synthetics/terraform
+        run: |
+          # Try to apply, if it fails with 409, attempt to import existing resources
+          terraform apply -auto-approve || ./import-existing-resources.sh
+        env:
+          TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_SBX }}
+          TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_SBX }}
 
   terraform-prod:
     name: Terraform - prod
-    runs-on: ubuntu-latest
+    runs-on: [ubuntu-latest, self-hosted]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    
+
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v3
-      with:
-        terraform_version: 1.7.0
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.7.0
 
-    - name: Terraform Init
-      working-directory: grafana-synthetics/terraform
-      run: terraform init
+      - name: Terraform Init
+        working-directory: grafana-synthetics/terraform
+        run: terraform init
 
-    - name: Terraform Plan
-      working-directory: grafana-synthetics/terraform
-      run: terraform plan
-      env:
-        TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_PROD }}
-        TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_PROD }}
+      - name: Terraform Plan
+        working-directory: grafana-synthetics/terraform
+        run: terraform plan
+        env:
+          TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_PROD }}
+          TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_PROD }}
 
-    - name: Terraform Apply with Import Handling
-      working-directory: grafana-synthetics/terraform
-      run: |
-        # Try to apply, if it fails with 409, attempt to import existing resources
-        terraform apply -auto-approve || ./import-existing-resources.sh
-      env:
-        TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_PROD }}
-        TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_PROD }}
+      - name: Terraform Apply with Import Handling
+        working-directory: grafana-synthetics/terraform
+        run: |
+          # Try to apply, if it fails with 409, attempt to import existing resources
+          terraform apply -auto-approve || ./import-existing-resources.sh
+        env:
+          TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_PROD }}
+          TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_PROD }}
