@@ -28,6 +28,7 @@ jobs:
   terraform-sandbox:
     name: Terraform - sandbox
     runs-on: self-hosted
+    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'sandbox')
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -45,7 +46,7 @@ jobs:
 
       - name: Terraform Init
         working-directory: grafana-synthetics/terraform
-        run: terraform init
+        run: terraform init -backend-config=backend-configs/backend-sandbox.hcl
 
       - name: Terraform Plan
         working-directory: grafana-synthetics/terraform
@@ -65,12 +66,18 @@ jobs:
 
   terraform-prod:
     name: Terraform - prod
-    runs-on: [ubuntu-latest, self-hosted]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: self-hosted
+    if: (github.ref == 'refs/heads/main' && github.event_name == 'push')||(github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: "arn:aws:iam::471112921038:role/github-actions-prod-repo-access"
+          aws-region: us-east-1
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
@@ -79,7 +86,7 @@ jobs:
 
       - name: Terraform Init
         working-directory: grafana-synthetics/terraform
-        run: terraform init
+        run: terraform init -backend-config=backend-configs/backend-production.hcl
 
       - name: Terraform Plan
         working-directory: grafana-synthetics/terraform
