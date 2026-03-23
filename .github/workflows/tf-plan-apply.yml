@@ -39,6 +39,10 @@ jobs:
           role-to-assume: "arn:aws:iam::471112921038:role/github-actions-prod-repo-access"
           aws-region: us-east-1
 
+      - name: Make import script executable
+        working-directory: grafana-synthetics/terraform
+        run: chmod +x import-existing-resources.sh
+
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
@@ -78,7 +82,9 @@ jobs:
         with:
           role-to-assume: "arn:aws:iam::471112921038:role/github-actions-prod-repo-access"
           aws-region: us-east-1
-
+      - name: Make import script executable
+        working-directory: grafana-synthetics/terraform
+        run: chmod +x import-existing-resources.sh
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
