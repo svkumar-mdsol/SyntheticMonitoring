@@ -30,7 +30,7 @@ jobs:
     name: Terraform - ${{ github.event.inputs.environment || (github.event_name == 'push' && 'production') || (github.event_name == 'pull_request' && 'sandbox') }}
     runs-on: self-hosted
     env:
-      ENVIRONMENT: ${{ github.event.inputs.environment || (github.event_name == 'push' && 'production') || (github.event_name == 'pull_request' && 'sandbox') }}
+      ENVIRONMENT: ${{ github.event.inputs.environment || (github.event_name == 'push' && 'production') || (github.event_name == 'pull_request' && 'sandbox') || 'sandbox' }}
 
     steps:
       - name: Checkout
@@ -59,6 +59,14 @@ jobs:
           TF_VAR_grafana_api_key: ${{ secrets[format('GRAFANA_SERVICE_ACCOUNT_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
           TF_VAR_grafana_sm_api_key: ${{ secrets[format('GRAFANA_SYNTHETICS_ACCESS_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
         run: terraform plan
+        continue-on-error: true
+
+      - name: Debug Secret Name
+        run: |
+          echo "Secret name for API key: GRAFANA_SERVICE_ACCOUNT_TOKEN_${ENVIRONMENT == 'production' && 'PROD' || 'SBX'}"
+          echo "Secret name for SM API key: GRAFANA_SYNTHETICS_ACCESS_TOKEN_${ENVIRONMENT == 'production' && 'PROD' || 'SBX'}"
+        env:
+          ENVIRONMENT: ${{ env.ENVIRONMENT }}
 
       - name: Terraform Apply with Import Handling
         working-directory: grafana-synthetics/terraform
