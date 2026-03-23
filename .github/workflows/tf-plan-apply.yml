@@ -53,20 +53,26 @@ jobs:
           BACKEND_CONFIG: backend-configs/backend-${{ env.ENVIRONMENT }}.hcl
         run: terraform init -backend-config=${BACKEND_CONFIG}
 
+      - name: Debug Secret Name
+        run: |
+          if [ "$ENVIRONMENT" = "production" ]; then
+            api_key_name="GRAFANA_SERVICE_ACCOUNT_TOKEN_PROD"
+            sm_key_name="GRAFANA_SYNTHETICS_ACCESS_TOKEN_PROD"
+          else
+            api_key_name="GRAFANA_SERVICE_ACCOUNT_TOKEN_SBX"
+            sm_key_name="GRAFANA_SYNTHETICS_ACCESS_TOKEN_SBX"
+          fi
+          echo "Secret name for API key: $api_key_name"
+          echo "Secret name for SM API key: $sm_key_name"
+        env:
+          ENVIRONMENT: ${{ env.ENVIRONMENT }}
+
       - name: Terraform Plan
         working-directory: grafana-synthetics/terraform
         env:
           TF_VAR_grafana_api_key: ${{ secrets[format('GRAFANA_SERVICE_ACCOUNT_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
           TF_VAR_grafana_sm_api_key: ${{ secrets[format('GRAFANA_SYNTHETICS_ACCESS_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
         run: terraform plan
-        continue-on-error: true
-
-      - name: Debug Secret Name
-        run: |
-          echo "Secret name for API key: GRAFANA_SERVICE_ACCOUNT_TOKEN_${ENVIRONMENT == 'production' && 'PROD' || 'SBX'}"
-          echo "Secret name for SM API key: GRAFANA_SYNTHETICS_ACCESS_TOKEN_${ENVIRONMENT == 'production' && 'PROD' || 'SBX'}"
-        env:
-          ENVIRONMENT: ${{ env.ENVIRONMENT }}
 
       - name: Terraform Apply with Import Handling
         working-directory: grafana-synthetics/terraform
