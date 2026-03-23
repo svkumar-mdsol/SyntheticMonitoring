@@ -57,13 +57,13 @@ jobs:
         working-directory: grafana-synthetics/terraform
         env:
           TF_VAR_grafana_api_key: ${{ secrets[format('GRAFANA_SERVICE_ACCOUNT_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
-          TF_VAR_grafana_sm_api_key: ${{ secrets[format('GRAFANA_SYNTHETICS_ACCESS_TOKEN_%s', github.event.inputs.environment || (github.event_name == 'push' && 'PROD') || (github.event_name == 'pull_request' && 'SBX'))] }}
+          TF_VAR_grafana_sm_api_key: ${{ secrets[format('GRAFANA_SYNTHETICS_ACCESS_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
         run: terraform plan
 
       - name: Terraform Apply with Import Handling
         working-directory: grafana-synthetics/terraform
         env:
           TF_VAR_grafana_api_key: ${{ secrets[format('GRAFANA_SERVICE_ACCOUNT_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
-          TF_VAR_grafana_sm_api_key: ${{ secrets[format('GRAFANA_SYNTHETICS_ACCESS_TOKEN_%s', github.event.inputs.environment || (github.event_name == 'push' && 'PROD') || (github.event_name == 'pull_request' && 'SBX'))] }}
+          TF_VAR_grafana_sm_api_key: ${{ secrets[format('GRAFANA_SYNTHETICS_ACCESS_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
         run: |
           terraform apply -auto-approve || ./import-existing-resources.sh
