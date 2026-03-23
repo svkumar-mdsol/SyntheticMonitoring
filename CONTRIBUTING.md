@@ -1,6 +1,7 @@
 # Contributing
 
 ## Requirements
+
 <!--
 
 List out any software requirements for running this project locally, for example:
@@ -14,6 +15,7 @@ For bonus points, explain how to install each.
 -->
 
 ## Installation
+
 <!--
 
 Use this section to list out steps that are needed to setup this project locally. For example:
@@ -24,6 +26,7 @@ Use this section to list out steps that are needed to setup this project locally
 -->
 
 ## Usage
+
 <!--
 
 Use this section to explain how to run the app after it's installed.
@@ -31,6 +34,7 @@ Use this section to explain how to run the app after it's installed.
 -->
 
 ## Testing
+
 <!--
 
 Use this section to explain how to run the tests
@@ -38,5 +42,16 @@ Use this section to explain how to run the tests
 -->
 
 ## Branches & pull requests
-We use the git-flow branch strategy. Features should be based off the `develop` branch and merged using GitHub pull requests.
 
+We use the git-flow branch strategy. Features should be based off the `main` branch and merged using GitHub pull requests.
+
+## Terraform Validation
+
+Before submitting a pull request, you **must** run:
+
+```bash
+terraform validate
+```
+
+Only submit your PR if `terraform validate` completes successfully.  
+This ensures your changes are syntactically correct and compatible with the current Terraform configuration.

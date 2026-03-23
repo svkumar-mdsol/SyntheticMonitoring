@@ -1,4 +1,5 @@
 name: Terraform - Grafana Synthetics
+
 on:
   pull_request:
     paths:
@@ -25,49 +26,11 @@ permissions:
   id-token: write
 
 jobs:
-  terraform-sandbox:
-    name: Terraform - sandbox
+  terraform:
+    name: Terraform - ${{ github.event.inputs.environment || (github.event_name == 'push' && 'production') || (github.event_name == 'pull_request' && 'sandbox') }}
     runs-on: self-hosted
-    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'sandbox')
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@b47578312673ae6fa5b5096b330d9fbac3d116df #v4
-        with:
-          role-to-assume: "arn:aws:iam::471112921038:role/github-actions-prod-repo-access"
-          aws-region: us-east-1
-
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: 1.7.0
-
-      - name: Terraform Init
-        working-directory: grafana-synthetics/terraform
-        run: terraform init -backend-config=backend-configs/backend-sandbox.hcl
-
-      - name: Terraform Plan
-        working-directory: grafana-synthetics/terraform
-        run: terraform plan
-        env:
-          TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_SBX }}
-          TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_SBX }}
-
-      - name: Terraform Apply with Import Handling
-        working-directory: grafana-synthetics/terraform
-        run: |
-          # Try to apply, if it fails with 409, attempt to import existing resources
-          terraform apply -auto-approve || ./import-existing-resources.sh
-        env:
-          TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_SBX }}
-          TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_SBX }}
-
-  terraform-prod:
-    name: Terraform - prod
-    runs-on: self-hosted
-    if: (github.ref == 'refs/heads/main' && github.event_name == 'push')||(github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')
+    env:
+      ENVIRONMENT: ${{ github.event.inputs.environment || (github.event_name == 'push' && 'production') || (github.event_name == 'pull_request' && 'sandbox') }}
 
     steps:
       - name: Checkout
@@ -76,7 +39,7 @@ jobs:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v2
         with:
-          role-to-assume: "arn:aws:iam::471112921038:role/github-actions-prod-repo-access"
+          role-to-assume: arn:aws:iam::471112921038:role/github-actions-prod-repo-access
           aws-region: us-east-1
 
       - name: Setup Terraform
@@ -86,20 +49,21 @@ jobs:
 
       - name: Terraform Init
         working-directory: grafana-synthetics/terraform
-        run: terraform init -backend-config=backend-configs/backend-production.hcl
+        env:
+          BACKEND_CONFIG: backend-configs/backend-${{ env.ENVIRONMENT }}.hcl
+        run: terraform init -backend-config=${BACKEND_CONFIG}
 
       - name: Terraform Plan
         working-directory: grafana-synthetics/terraform
-        run: terraform plan
         env:
-          TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_PROD }}
-          TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_PROD }}
+          TF_VAR_grafana_api_key: ${{ secrets[format('GRAFANA_SERVICE_ACCOUNT_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
+          TF_VAR_grafana_sm_api_key: ${{ secrets[format('GRAFANA_SYNTHETICS_ACCESS_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
+        run: terraform plan
 
       - name: Terraform Apply with Import Handling
         working-directory: grafana-synthetics/terraform
-        run: |
-          # Try to apply, if it fails with 409, attempt to import existing resources
-          terraform apply -auto-approve || ./import-existing-resources.sh
         env:
-          TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_PROD }}
-          TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_PROD }}
+          TF_VAR_grafana_api_key: ${{ secrets[format('GRAFANA_SERVICE_ACCOUNT_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
+          TF_VAR_grafana_sm_api_key: ${{ secrets[format('GRAFANA_SYNTHETICS_ACCESS_TOKEN_%s', env.ENVIRONMENT == 'production' && 'PROD' || 'SBX')] }}
+        run: |
+          terraform apply -auto-approve || ./import-existing-resources.sh
