@@ -359,6 +359,19 @@ locals {
         runbook     = "Synthetic%20Transactions/patientpayments-syntheticworkflow/patientpayments-syntheticworkflow.md"
       }
     }
+    "intelligenttrials_studyfeasibility" = {
+      job          = "intelligenttrials_studyfeasibility"
+      target       = "intelligenttrials_studyfeasibility-syntheticworkflow"
+      script_path  = "../scripts/intelligenttrials_studyfeasibility.ts"
+      enabled      = true
+      frequency_ms = 900000 # 15 minutes
+      labels = {
+        application = "Intelligent Trials - Study Feasibility"
+        environment = var.environment
+        github      = "https://github.com/mdsol/gnoc-runbook/blob/master/"
+        runbook     = "tobeadded"
+      }
+    }
   }
 }
 
