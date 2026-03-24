@@ -70,7 +70,7 @@ export const options = {
 
 // ----------------- TEST FLOW -----------------
 export default async function () {
-  const loginUrl = "https://home.imedidata.com/apps/Overview?context=clients%3Ae5de55d5-a414-4bd1-9abe-18e96fd5475d%2CstudyGroups%3Add0c6dbf-85f0-433a-b08e-85d7afa40f93";
+  const loginUrl = "https://home.imedidata.com/?context=clients%3Ab578ac27-21f1-41be-b3ab-d2127e5c5b5b%2CstudyGroups%3A954553cc-0e6f-46bc-88cd-92ab241cec91";
 
   // Secrets (async inside default function)
   const USERNAME = (await secrets.get("mdsolmonitoring-studyfeasibility-username")).trim();

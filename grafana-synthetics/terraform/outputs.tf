@@ -28,9 +28,9 @@ output "synthetic_check_jobs" {
 output "monitoring_summary" {
   description = "Summary of monitoring configuration"
   value = {
-    checks_created     = length(grafana_synthetic_monitoring_check.synthetic_checks)
-    frequency_minutes  = var.frequency_ms / 60000
-    timeout_minutes    = var.timeout_ms / 60000
+    checks_created    = length(grafana_synthetic_monitoring_check.synthetic_checks)
+    frequency_minutes = var.frequency_ms / 60000
+    timeout_minutes   = var.timeout_ms / 60000
     probe_region      = var.probe_region_id
     environment       = var.environment
   }
@@ -42,7 +42,7 @@ output "health_check_info" {
   value = {
     check_names = [for name, check in grafana_synthetic_monitoring_check.synthetic_checks : check.job]
     targets     = [for name, check in grafana_synthetic_monitoring_check.synthetic_checks : check.target]
-    labels      = {
+    labels = {
       for name, config in local.synthetic_checks : name => config.labels
     }
   }

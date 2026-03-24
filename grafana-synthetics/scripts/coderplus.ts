@@ -1,5 +1,8 @@
 // To run:
 // K6_BROWSER_HEADLESS=False k6 run -e VUS=1 grafana-synthetics/scripts/coderplus.ts
+//Updated on 03/20/2026 as per changes to Coderplus App.
+//Coderplus had "Coded tasks" & "Tasks to code". Each page had two tabs: EVENTS and MEDICATIONS. 
+//Changes:  Tabs moved to separate sub links in the navigation, pages renamed.
 
 import { browser } from "k6/browser";
 import crypto from "k6/crypto";
@@ -70,8 +73,8 @@ export const options = {
 
 // ----------------- TEST FLOW -----------------
 export default async function () {
-  const loginUrl = "https://home.imedidata.com/apps/Coder+/tasks/tasklist?context=clients%3A8b23cdc3-d337-467d-a5f2-a75fd4934f51%2Cstudies%3Aa05ad4c3-99d7-40b3-a976-8e725add9b38%2CstudyEnvironments%3A6153ff12-9175-4def-8669-51dd16f3bff3%2CstudyGroups%3A781c1a61-4cde-4ea1-a1b6-4d630dc80478";
-
+  const loginUrl = "https://home.imedidata.com/apps/Coder+/tasks/coded_events?context=clients%3A8b23cdc3-d337-467d-a5f2-a75fd4934f51%2Cstudies%3Aa05ad4c3-99d7-40b3-a976-8e725add9b38%2CstudyEnvironments%3A6153ff12-9175-4def-8669-51dd16f3bff3%2CstudyGroups%3A781c1a61-4cde-4ea1-a1b6-4d630dc80478";
+  // Above URL takes to Coding Decisions page
   // Secrets (async inside default function)
   const USERNAME = (await secrets.get("mdsolmonitoring-coderplus-username")).trim();
   const PASSWORD = (await secrets.get("mdsolmonitoring-coderplus-pwd")).trim();
@@ -107,24 +110,15 @@ export default async function () {
     const otpSubmit = page.getByTestId("2fa-submit-button");
     await otpSubmit.waitFor({ state: "visible", timeout: 10000 });
     await otpSubmit.click();
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     sleep(5);
 
-// #################### Navigation to Coder+ (Tasks to code) default landing page ########################
-    const taskCodeTitle = page.locator("//h1[text()='Tasks to code']");
+// #################### Navigation to Coder+ (Tasks to code) ########################
+    const taskCodeTitle = page.locator("//span[normalize-space()='Tasks to code']");
     await taskCodeTitle.waitFor({ state: 'visible', timeout: 30000 });
     const taskCodeTitleText = await taskCodeTitle.innerText();
     check(taskCodeTitleText, {
         'Navigation to Coder+ (Tasks to code) default landing page successful': (text) => text.includes('Tasks to code'),
-    });
-
-// #################### Navigation to Coded tasks page########################
-    await page.locator("//a[text()='Coded tasks']").click();
-    const codedTasksTitle = page.locator("//h1[text()='Coded tasks']");
-    await codedTasksTitle.waitFor({ state: 'visible', timeout: 20000 });
-    const codedTasksTitleText = await codedTasksTitle.innerText();
-    check(codedTasksTitleText, {
-        'Navigation to Coded tasks page successful': (text) => text.includes('Coded tasks'),
     });
 
 // #################### Navigation to Synonym lists page########################

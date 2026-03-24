@@ -1,35 +1,34 @@
-
 apiVersion: backstage.io/v1alpha1 # This is a constant, just leave as is.
-kind: Uninitialized # values: Uninitialized or Component. Use `Component` once this repository is past the initial commit.
+kind: Component # values: Uninitialized or Component. Use `Component` once this repository is past the initial commit.
 spec:
-  type: <choose a type> # web_backend == only API, web_frontend == only UI, web_fullstack == both, background_job, mobile, library, documentation, other
+  type: library # web_backend == only API, web_frontend == only UI, web_fullstack == both, background_job, mobile, library, documentation, other
   lifecycle: experimental # values: production, experimental, sunsetting, or deprecated. `production` means development towards production even if not in production yet.
-  owner: <team or person email>@mdsol.com  # it does not matter if the email does not exist
-  experience: <choose an experience> # values: patient, data, study, or enablement. The Experience this component supports. All components of the same product should belong to the same Experience. Enablement represents Platform & Infrastructure.
+  owner: SDTeam11@mdsol.com # it does not matter if the email does not exist
+  experience: enablement # values: patient, data, study, or enablement. The Experience this component supports. All components of the same product should belong to the same Experience. Enablement represents Platform & Infrastructure.
 
 metadata:
   json_schema: https://github.com/mdsol/platform-standards/tree/main/schemas/v1alpha1.schema.json # This is a constant, just leave as is.
+  name: SyntheticMonitoring # Name of this entity in lowercase using kebab-case. Ex: plinth, rave-edc, astinus-java, etc.
+  title: Synthetic Monitoring Code # Use spaces to separate words for readibility. Ex: Rave EDC
+  description: |-
+    Repository To Manage Synthetic Monitoring using Infrastructure as Code (IaC) using Terraform. 
+    This repository is used to manage Grafana Synthetics resources in both sandbox and production environments.
 
-  name: SyntheticMonitoring  # Name of this entity in lowercase using kebab-case. Ex: plinth, rave-edc, astinus-java, etc.
-  title: Synthetic Monitoring Code  # Use spaces to separate words for readibility. Ex: Rave EDC
-  description: Repository To Manage Synthetic Monitoring Code 
-
-
-  teams:  # REQUIRED: If multiple teams work on this repo, please list them all
-    - number: 11
-      name: Monitoring Team 
+  teams: # REQUIRED: If multiple teams work on this repo, please list them all
+    - number: SDTeam11
+      name: Monitoring Team
 
   people:
-    - role: technical owner   
+    - role: technical owner
       email: amar.sharma@3ds.com
-    - role: product owner  
+    - role: product owner
       email: ghouse.syed@3ds.com
 
-  channels: 
+  channels:
     - url: https://mdsol.slack.com/messages/monitoringteam
       role: slack
       automated_messaging: false # optional
 
-  annotations: 
+  annotations:
     docs: https://learn.mdsol.com/display/PERFORMANCE/Monitoring+Engineering+Space+at+Medidata
     jira: https://jira.mdsol.com/secure/RapidBoard.jspa?rapidView=628
