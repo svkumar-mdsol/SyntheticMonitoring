@@ -28,7 +28,8 @@ jobs:
   terraform-sandbox:
     name: Terraform - sandbox
     runs-on: self-hosted
-    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'sandbox')
+    env:
+      TF_APPLY: ${{ github.event_name != 'pull_request' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -53,13 +54,25 @@ jobs:
         run: terraform init -backend-config=backend-configs/backend-sandbox.hcl
 
       - name: Terraform Plan
+        id: plan
         working-directory: grafana-synthetics/terraform
-        run: terraform plan
+        run: terraform plan -out=tfplan && terraform show -json tfplan > plan.json
         env:
           TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_SBX }}
           TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_SBX }}
 
+      - name: Summarize Plan
+        id: summary
+        run: |
+          ADDED=$(jq '[.resource_changes[] | select(.change.actions | index("create"))] | length' plan.json)
+          CHANGED=$(jq '[.resource_changes[] | select(.change.actions | index("update"))] | length' plan.json)
+          DESTROYED=$(jq '[.resource_changes[] | select(.change.actions | index("delete"))] | length' plan.json)
+          echo "added=$ADDED" >> $GITHUB_OUTPUT
+          echo "changed=$CHANGED" >> $GITHUB_OUTPUT
+          echo "destroyed=$DESTROYED" >> $GITHUB_OUTPUT
+
       - name: Terraform Apply with Import Handling
+        if: env.TF_APPLY == 'true'
         working-directory: grafana-synthetics/terraform
         run: |
           # Try to apply, if it fails with 409, attempt to import existing resources
@@ -72,7 +85,8 @@ jobs:
     name: Terraform - prod
     runs-on: self-hosted
     if: (github.ref == 'refs/heads/main' && github.event_name == 'push')||(github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')
-
+    env:
+      TF_APPLY: ${{ github.event_name != 'pull_request' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -82,9 +96,11 @@ jobs:
         with:
           role-to-assume: "arn:aws:iam::471112921038:role/github-actions-prod-repo-access"
           aws-region: us-east-1
+
       - name: Make import script executable
         working-directory: grafana-synthetics/terraform
         run: chmod +x import-existing-resources.sh
+
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
@@ -95,13 +111,25 @@ jobs:
         run: terraform init -backend-config=backend-configs/backend-production.hcl
 
       - name: Terraform Plan
+        id: plan
         working-directory: grafana-synthetics/terraform
-        run: terraform plan
+        run: terraform plan -out=tfplan && terraform show -json tfplan > plan.json
         env:
           TF_VAR_grafana_api_key: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN_PROD }}
           TF_VAR_grafana_sm_api_key: ${{ secrets.GRAFANA_SYNTHETICS_ACCESS_TOKEN_PROD }}
 
+      - name: Summarize Plan
+        id: summary
+        run: |
+          ADDED=$(jq '[.resource_changes[] | select(.change.actions | index("create"))] | length' plan.json)
+          CHANGED=$(jq '[.resource_changes[] | select(.change.actions | index("update"))] | length' plan.json)
+          DESTROYED=$(jq '[.resource_changes[] | select(.change.actions | index("delete"))] | length' plan.json)
+          echo "added=$ADDED" >> $GITHUB_OUTPUT
+          echo "changed=$CHANGED" >> $GITHUB_OUTPUT
+          echo "destroyed=$DESTROYED" >> $GITHUB_OUTPUT
+
       - name: Terraform Apply with Import Handling
+        if: env.TF_APPLY == 'true'
         working-directory: grafana-synthetics/terraform
         run: |
           # Try to apply, if it fails with 409, attempt to import existing resources
