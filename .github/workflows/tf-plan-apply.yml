@@ -28,6 +28,7 @@ jobs:
   terraform-sandbox:
     name: Terraform - sandbox
     runs-on: self-hosted
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'sandbox')
     env:
       TF_APPLY: ${{ github.event_name != 'pull_request' }}
     steps:
@@ -63,6 +64,7 @@ jobs:
 
       - name: Summarize Plan
         id: summary
+        working-directory: grafana-synthetics/terraform
         run: |
           ADDED=$(jq '[.resource_changes[] | select(.change.actions | index("create"))] | length' plan.json)
           CHANGED=$(jq '[.resource_changes[] | select(.change.actions | index("update"))] | length' plan.json)
@@ -120,6 +122,7 @@ jobs:
 
       - name: Summarize Plan
         id: summary
+        working-directory: grafana-synthetics/terraform
         run: |
           ADDED=$(jq '[.resource_changes[] | select(.change.actions | index("create"))] | length' plan.json)
           CHANGED=$(jq '[.resource_changes[] | select(.change.actions | index("update"))] | length' plan.json)
