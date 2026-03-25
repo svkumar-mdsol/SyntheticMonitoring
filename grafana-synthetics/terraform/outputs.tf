@@ -38,15 +38,23 @@ output "monitoring_summary" {
 
 # Health Check Information
 output "health_check_info" {
-  description = "Information for health checks and monitoring"
+  description = "Information for browser health checks and monitoring"
   value = {
     check_names = [for name, check in grafana_synthetic_monitoring_check.synthetic_checks : check.job]
     targets     = [for name, check in grafana_synthetic_monitoring_check.synthetic_checks : check.target]
     labels = {
       for name, check in grafana_synthetic_monitoring_check.synthetic_checks : name => check.labels
+      for name, check in grafana_synthetic_monitoring_check.synthetic_checks : name => check.labels
     }
   }
 }
-
-# S3 Backend Infrastructure Outputs - Removed (using local state)
-# Will be added back when S3 backend is configured
+output "api_health_check_info" {
+  description = "Information for API health checks and monitoring"
+  value = {
+    check_names = [for name, check in grafana_synthetic_monitoring_check.synthetic_checks_api : check.job]
+    targets     = [for name, check in grafana_synthetic_monitoring_check.synthetic_checks_api : check.target]
+    labels = {
+      for name, check in grafana_synthetic_monitoring_check.synthetic_checks_api : name => check.labels
+    }
+  }
+}

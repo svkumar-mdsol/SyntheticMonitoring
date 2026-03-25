@@ -1,0 +1,4 @@
+job,target,enabled,frequency_ms,application,team,github,runbook
+secretserver-healthcheck,https://mdsol.secretservercloud.com/healthcheck.aspx,true,900000,"Secret Server",devops,https://github.com/mdsol/gnoc-runbook/blob/master/,tobeadded
+jira-healthcheck,https://jira.mdsol.com,true,900000,"Jira",devops,https://github.com/mdsol/gnoc-runbook/blob/master/,tobeadded
+okta-healthcheck,https://mdsol.okta.com,true,900000,"Okta",devops,https://github.com/mdsol/gnoc-runbook/blob/master/,tobeadded
