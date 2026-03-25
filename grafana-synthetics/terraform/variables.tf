@@ -36,12 +36,22 @@ variable "frequency_ms" {
 }
 
 variable "timeout_ms" {
-  description = "Timeout for synthetic checks in milliseconds"
+  description = "Timeout for synthetic browser checks in milliseconds"
   type        = number
   default     = 180000 # 3 minutes
   validation {
+    condition     = var.timeout_ms >= 1000 && var.timeout_ms <= 180000
+    error_message = "Timeout must be between 1 second (1000ms) and 3 minutes (180000ms)."
+  }
+}
+
+variable "api_timeout_ms" {
+  description = "Timeout for synthetic api checks in milliseconds"
+  type        = number
+  default     = 60000 # 1 minute
+  validation {
     condition     = var.timeout_ms >= 1000 && var.timeout_ms <= 600000
-    error_message = "Timeout must be between 1 second (1000ms) and 10 minutes (600000ms)."
+    error_message = "Timeout must be between 1 second (1000ms) and 1 min (60000ms)."
   }
 }
 

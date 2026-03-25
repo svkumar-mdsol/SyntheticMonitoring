@@ -9,7 +9,7 @@ resource "grafana_synthetic_monitoring_check" "synthetic_checks_api" {
   target    = each.value.target
   enabled   = each.value.enabled == "true"
   frequency = tonumber(each.value.frequency_ms)
-  timeout   = var.timeout_ms
+  timeout   = var.api_timeout_ms
   probes    = [var.probe_region_id]
   labels = {
     app_name    = each.value.application
