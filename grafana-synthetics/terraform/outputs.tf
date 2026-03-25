@@ -44,7 +44,6 @@ output "health_check_info" {
     targets     = [for name, check in grafana_synthetic_monitoring_check.synthetic_checks : check.target]
     labels = {
       for name, check in grafana_synthetic_monitoring_check.synthetic_checks : name => check.labels
-      for name, check in grafana_synthetic_monitoring_check.synthetic_checks : name => check.labels
     }
   }
 }
