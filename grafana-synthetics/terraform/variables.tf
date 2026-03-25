@@ -50,7 +50,7 @@ variable "api_timeout_ms" {
   type        = number
   default     = 60000 # 1 minute
   validation {
-    condition     = var.timeout_ms >= 1000 && var.timeout_ms <= 600000
+    condition     = var.api_timeout_ms >= 1000 && var.api_timeout_ms <= 600000
     error_message = "Timeout must be between 1 second (1000ms) and 1 min (60000ms)."
   }
 }
