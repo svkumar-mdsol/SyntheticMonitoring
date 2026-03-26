@@ -16,7 +16,6 @@ resource "grafana_synthetic_monitoring_check" "synthetic_checks_api" {
     environment = var.environment
     github      = each.value.github
     runbook     = each.value.runbook
-    team        = each.value.team
     managed_by  = "terraform"
   }
   settings {
