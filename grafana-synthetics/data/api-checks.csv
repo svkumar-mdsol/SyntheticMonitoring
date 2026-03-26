@@ -1,4 +1,4 @@
 job,target,enabled,frequency_ms,application,github,runbook
-apicheck-secretserver,https://mdsol.secretservercloud.com/healthcheck.aspx,true,900000,"Secret Server",https://github.com/mdsol/gnoc-runbook/blob/master/,tobeadded
-apicheck-jira,https://jira.mdsol.com,true,900000,"Jira",https://github.com/mdsol/gnoc-runbook/blob/master/,tobeadded
-apicheck-okta,https://mdsol.okta.com,true,900000,"Okta",https://github.com/mdsol/gnoc-runbook/blob/master/,tobeadded
+apicheck-secretserver,https://mdsol.secretservercloud.com/healthcheck.aspx,false,900000,"Secret Server",https://github.com/mdsol/gnoc-runbook/blob/master/,tobeadded
+apicheck-jira,https://jira.mdsol.com,false,900000,"Jira",https://github.com/mdsol/gnoc-runbook/blob/master/,tobeadded
+apicheck-okta,https://mdsol.okta.com,false,900000,"Okta",https://github.com/mdsol/gnoc-runbook/blob/master/,tobeadded
