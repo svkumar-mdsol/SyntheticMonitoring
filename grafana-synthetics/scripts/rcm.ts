@@ -128,10 +128,10 @@ export default async function () {
       
       // Click Documents tab/button in Rave RCM
       console.log("Looking for Documents button...");
-      const documentsButton = page.getByRole("button", { name: "Documents" });
-      await documentsButton.waitFor({ state: "visible", timeout: 15000 });
+      const documentsLink = page.locator("a[data-test-id='main-nav-documents']");
+      await documentsLink.waitFor({ state: "visible", timeout: 15000 });
       console.log("Documents button found, clicking...");
-      await documentsButton.click();
+      await documentsLink.click();
       await page.waitForLoadState("networkidle", { timeout: 30000 });
       
       // Now click All Folders/Documents link
