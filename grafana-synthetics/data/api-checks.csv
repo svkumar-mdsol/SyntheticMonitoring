@@ -14,26 +14,26 @@ apicheck-aha,https://medidata.aha.io/getting_started/wizard,TRUE,900000,Aha,http
 apicheck-unleash,https://us.app.unleash-hosted.com/mdsol/,TRUE,900000,Unleash,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
 apicheck-sonarqube,https://sonarqube.imedidata.net/,TRUE,900000,SonarQube,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
 apicheck-cisco-eagle,https://eagle.mdsol.com,TRUE,900000,Cisco,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-servicenow,http://mdsol.service-now.com/,TRUE,900000,ServiceNow,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-servicenow,https://mdsol.service-now.com/,TRUE,900000,ServiceNow,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
 apicheck-oreilly,https://learning.oreilly.com/,TRUE,900000,OReilly,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-VMware,https://hdc405prvcsv002.hdc.mdsol.com/,TRUE,900000,VMware,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-CloudWatch,https://us-east-1.console.aws.amazon.com/cloudwatch/,TRUE,900000,CloudWatch,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-ThoughtSpot,https://medidata.thoughtspot.cloud,TRUE,900000,ThoughtSpot,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-Sysdig,https://us2.app.sysdig.com/,TRUE,900000,Sysdig,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-Tableau,https://entanalytics.imedidata.com/,TRUE,900000,Tableau,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-Cloudbolt,https://hdcrediaas.hdc.mdsol.com/,TRUE,900000,Cloudbolt,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-PrismaAccess,http://connect.mdsol.com,TRUE,900000,Palo Alto Prisma Access,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-RightData,https://rightdata.imedidata.net,TRUE,900000,RightData,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-SolarWinds,https://mon-aws.imedidata.com/,TRUE,900000,SolarWinds,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-Figma,https://www.figma.com/,TRUE,900000,Figma,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-LoadRunner,https://loadrunner.lab1.hdc.mdsol.com/Loadtest/pcx/app/dashboard,TRUE,900000,LoadRunner�(Micro Focus),https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-RancherSuSE,https://rancher-hdc.hdc.mdsol.com/,TRUE,900000,Rancher (SuSE),https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-SecureCodeWarrior,https://portal.securecodewarrior.com/#/home,TRUE,900000,Secure Code Warrior,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-OpsGenie,https://medidata.app.opsgenie.com/,TRUE,900000,OpsGenie,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-CrushFTP,https://ftp06.ftp.mdsol.com,TRUE,900000,CrushFTP,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-Postman,https://www.postman.com/,TRUE,900000,Postman,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-InfoBlox,infoblox.hdc.mdsol.com,TRUE,900000,InfoBlox,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-MnM,https://mnm.hdc.mdsol.com/,TRUE,900000,MnM,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-Socketlabs,https://portal.socketlabs.com,TRUE,900000,Socketlabs,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-Rubrik,https://hdc.mdsol.com/,TRUE,900000,Rubrik,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
-apicheck-RunDeck,https://mdsol.runbook.pagerduty.cloud/,TRUE,900000,RunDeck,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-vmware,https://hdc405prvcsv002.hdc.mdsol.com/,TRUE,900000,VMware,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-cloudwatch,https://us-east-1.console.aws.amazon.com/cloudwatch/,TRUE,900000,CloudWatch,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-thoughtspot,https://medidata.thoughtspot.cloud,TRUE,900000,ThoughtSpot,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-sysdig,https://us2.app.sysdig.com/,TRUE,900000,Sysdig,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-tableau,https://entanalytics.imedidata.com/,TRUE,900000,Tableau,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-cloudbolt,https://hdcrediaas.hdc.mdsol.com/,TRUE,900000,Cloudbolt,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-prismaaccess,https://connect.mdsol.com,TRUE,900000,Palo Alto Prisma Access,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-rightdata,https://rightdata.imedidata.net,TRUE,900000,RightData,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-solarwinds,https://mon-aws.imedidata.com/,TRUE,900000,SolarWinds,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-figma,https://www.figma.com/,TRUE,900000,Figma,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-loadrunner,https://loadrunner.lab1.hdc.mdsol.com/Loadtest/pcx/app/dashboard,TRUE,900000,LoadRunner (Micro Focus),https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-ranchersuse,https://rancher-hdc.hdc.mdsol.com/,TRUE,900000,Rancher (SuSE),https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-securecodewarrior,https://portal.securecodewarrior.com/#/home,TRUE,900000,Secure Code Warrior,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-opsgenie,https://medidata.app.opsgenie.com/,TRUE,900000,OpsGenie,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-crushftp,https://ftp06.ftp.mdsol.com,TRUE,900000,CrushFTP,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-postman,https://www.postman.com/,TRUE,900000,Postman,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-infoblox,https://infoblox.hdc.mdsol.com,TRUE,900000,InfoBlox,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-mnm,https://mnm.hdc.mdsol.com/,TRUE,900000,MnM,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-socketlabs,https://portal.socketlabs.com,TRUE,900000,Socketlabs,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-rubrik,https://hdc.mdsol.com/,TRUE,900000,Rubrik,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-rundeck,https://mdsol.runbook.pagerduty.cloud/,TRUE,900000,RunDeck,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
