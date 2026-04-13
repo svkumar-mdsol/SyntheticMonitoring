@@ -37,3 +37,6 @@ apicheck-mnm,https://mnm.hdc.mdsol.com/,true,900000,MnM,https://github.com/mdsol
 apicheck-socketlabs,https://portal.socketlabs.com,true,900000,Socketlabs,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
 apicheck-rubrik,https://hdc.mdsol.com/,true,900000,Rubrik,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
 apicheck-rundeck,https://mdsol.runbook.pagerduty.cloud/,true,900000,RunDeck,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-snowflake,https://app.snowflake.com/rjxzpff/iya13393/#/homepage/,true,900000,Snowflake,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-pendo,https://app.pendo.io/,true,900000,Pendo,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
+apicheck-citrix,https://www.citrix.com/,true,900000,Citrix,https://github.com/mdsol/gnoc-runbook/blob/master/,infrastructure/SaaSTools/Cloud_SaaS_Tool_Outage.md
