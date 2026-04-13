@@ -32,3 +32,4 @@ metadata:
   annotations:
     docs: https://learn.mdsol.com/display/PERFORMANCE/Monitoring+Engineering+Space+at+Medidata
     jira: https://jira.mdsol.com/secure/RapidBoard.jspa?rapidView=628
+    product: production-monitoring
